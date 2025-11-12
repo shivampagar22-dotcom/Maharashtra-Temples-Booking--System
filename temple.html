@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temple Details - Maharashtra Temples</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- SEO Meta -->
+    <meta name="description" content="View detailed information, photos, location and booking options for temples across Maharashtra." />
+    <link rel="canonical" href="/temple.html" />
+    <!-- Open Graph -->
+    <meta property="og:title" content="Temple Details – Maharashtra Temples" />
+    <meta property="og:description" content="Photos, location, ratings and booking options for sacred temples." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="/temple.html" />
+    <meta property="og:image" content="om png.png" />
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-left">
+                    <img src="om png.png" alt="Om symbol logo" class="nav-logo-img" />
+                    <div class="nav-user" id="navUser">
+                        <div class="nav-avatar"><img id="navAvatar" src="https://www.gravatar.com/avatar/?d=mp&s=80" alt="Profile"></div>
+                        <div class="avatar-menu" id="avatarMenu">
+                            <a href="index.html" id="menuHome">Home</a>
+                            <a href="profile.html" id="menuProfile">Profile</a>
+                            <a href="admin.html" id="menuAdmin">Admin</a>
+                            <hr>
+                            <button id="menuLogin">Login</button>
+                            <button id="menuLogout" style="display:none;">Logout</button>
+                        </div>
+                    </div>
+                    <span class="brand-title">Maharashtra Temples</span>
+                </div>
+                <div class="nav-center">
+                    <div class="nav-search">
+                        <i class="fas fa-search"></i>
+                        <input id="navSearchInput" type="text" placeholder="Search temples, services...">
+                    </div>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html#temples">Temples</a></li>
+                    <li><a href="#booking">Booking</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Temple Hero Section -->
+    <section class="temple-hero">
+        <div class="temple-hero-content">
+            <div class="temple-image-large">
+                <img id="templeMainImage" src="" alt="Temple Image">
+                <div class="temple-badge">
+                    <i class="fas fa-star"></i>
+                    <span>Sacred Place</span>
+                </div>
+            </div>
+            <div class="temple-info">
+                <h1 id="templeName">Temple Name</h1>
+                <p class="temple-location" id="templeLocation"><i class="fas fa-map-marker-alt"></i> Location</p>
+                <div class="temple-rating">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span>4.9 (2,847 reviews)</span>
+                </div>
+                <p class="temple-description" id="templeDescription">Temple description will be loaded here...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Temple Details Section -->
+    <section class="temple-details">
+        <div class="container">
+            <div class="details-content">
+                <!-- Temple Information -->
+                <div class="temple-info-section">
+                    <h2>Temple Information</h2>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <div>
+                                <h4>Best Time to Visit</h4>
+                                <p id="bestTime">6:00 AM - 9:00 PM (All Days)</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Darshan Timings</h4>
+                                <p id="darshanTimings">Morning: 6:00 AM - 12:00 PM<br>Evening: 4:00 PM - 9:00 PM</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <h4>Daily Visitors</h4>
+                                <p id="dailyVisitors">10,000+ devotees daily</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-history"></i>
+                            <div>
+                                <h4>Historical Significance</h4>
+                                <p id="historicalSignificance">Ancient temple with rich cultural heritage</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pujaris/Gurus Information -->
+                    <div class="pujaris-section">
+                        <h3 id="pujariHeading">Resident Pujaris & Gurus</h3>
+                        <div id="pujariContainer" class="pujaris-grid"></div>
+                    </div>
+
+                    <!-- How Booking Works -->
+                    <div class="booking-process">
+                        <h3>How Booking Works</h3>
+                        <div class="process-steps">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Select Service</h4>
+                                    <p>Choose from Aarti, Abhishek, or Darshan services</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Choose Date & Time</h4>
+                                    <p>Select your preferred date and time slot</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Provide Details</h4>
+                                    <p>Enter your personal information and requirements</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h4>Confirmation</h4>
+                                    <p>Receive booking confirmation via SMS/Email</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Booking Section -->
+                <div class="booking-section" id="booking">
+                    <div class="booking-card">
+                        <h3>Book Your Spiritual Experience</h3>
+                        <form id="bookingForm" class="booking-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="serviceType">Service Type</label>
+                                    <select id="serviceType" name="serviceType" required>
+                                        <option value="">Select Service</option>
+                                        <option value="aarti">Aarti (₹5000)</option>
+                                        <option value="abhishek">Abhishek (₹10000)</option>
+                                        <option value="darshan-mukh">Darshan - Mukh (₹15000)</option>
+                                        <option value="darshan-charan">Darshan - Charan (₹3000)</option>
+                                        <option value="special-puja">Special Puja (₹2000)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="bookingDate">Date</label>
+                                    <input type="date" id="bookingDate" name="bookingDate" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="timeSlot">Time Slot</label>
+                                    <select id="timeSlot" name="timeSlot" required>
+                                        <option value="">Select Time</option>
+                                        <option value="morning-6am">6:00 AM - 8:00 AM</option>
+                                        <option value="morning-8am">8:00 AM - 10:00 AM</option>
+                                        <option value="morning-10am">10:00 AM - 12:00 PM</option>
+                                        <option value="evening-4pm">4:00 PM - 6:00 PM</option>
+                                        <option value="evening-6pm">6:00 PM - 8:00 PM</option>
+                                        <option value="evening-8pm">8:00 PM - 9:00 PM</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="peopleCount">Number of People</label>
+                                    <input type="number" id="peopleCount" name="peopleCount" min="1" max="10" value="1" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName" name="fullName" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" id="phone" name="phone" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" name="email" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="specialRequests">Special Requests (Optional)</label>
+                                <textarea id="specialRequests" name="specialRequests" rows="3" placeholder="Any special requirements or requests..."></textarea>
+                            </div>
+                            
+                            <!-- Cost Summary -->
+                            <div class="cost-summary">
+                                <h4>Cost Summary</h4>
+                                <div class="cost-item">
+                                    <span>Service Cost:</span>
+                                    <span id="serviceCost">₹0</span>
+                                </div>
+                                <div class="cost-item">
+                                    <span>Number of People:</span>
+                                    <span id="peopleCountDisplay">1</span>
+                                </div>
+                                <div class="cost-item">
+                                    <span>Travel Assistance:</span>
+                                    <span id="travelCost">₹0</span>
+                                </div>
+                                <div class="cost-total">
+                                    <span>Total Amount:</span>
+                                    <span id="totalCost">₹0</span>
+                                </div>
+                            </div>
+
+                            <!-- Travel Options -->
+                            <div class="travel-options">
+                                <h4>Travel Options</h4>
+                                <div class="travel-option">
+                                    <input type="radio" id="self-travel" name="travel" value="self" checked>
+                                    <label for="self-travel">
+                                        <strong>Self Travel</strong>
+                                        <span>Manage your own transportation</span>
+                                    </label>
+                                </div>
+                                <div class="travel-option">
+                                    <input type="radio" id="assisted-travel" name="travel" value="assisted">
+                                    <label for="assisted-travel">
+                                        <strong>Assisted Travel</strong>
+                                        <span>Our team will arrange transportation (₹500-2000 based on distance)</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="booking-btn">Book Now</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>We are dedicated to preserving and promoting the spiritual heritage of Maharashtra's sacred temples and holy places.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#temples">Temples</a></li>
+                        <li><a href="#booking">Booking</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Popular Temples</h3>
+                    <ul>
+                        <li><a href="#" onclick="openTempleDetail('shirdi-sai')">Shirdi Sai Baba</a></li>
+                        <li><a href="#" onclick="openTempleDetail('siddhivinayak')">Siddhivinayak</a></li>
+                        <li><a href="#" onclick="openTempleDetail('pandharpur-vitthal')">Pandharpur Vitthal</a></li>
+                        <li><a href="#" onclick="openTempleDetail('trimbakeshwar')">Trimbakeshwar</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                    <p><i class="fas fa-envelope"></i> info@maharashtratemples.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Pune, Maharashtra</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Maharashtra Temples. All rights reserved. | Designed with ❤️ for spiritual seekers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+

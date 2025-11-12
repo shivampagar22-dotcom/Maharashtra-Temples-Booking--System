@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maharashtra Temples & Holy Places - Spiritual Journey</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- SEO Meta -->
+    <meta name="description" content="Discover sacred temples and holy places across Maharashtra. Browse details, book darshan, and explore spiritual journeys." />
+    <meta name="keywords" content="Maharashtra temples, holy places, darshan booking, spiritual, pilgrimage" />
+    <link rel="canonical" href="/" />
+    <!-- Open Graph -->
+    <meta property="og:title" content="Maharashtra Temples – Spiritual Journey" />
+    <meta property="og:description" content="Explore temple details, photos, and booking options across Maharashtra." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="/" />
+    <meta property="og:image" content="om png.png" />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Maharashtra Temples – Spiritual Journey" />
+    <meta name="twitter:description" content="Explore temple details, photos, and booking options across Maharashtra." />
+    <meta name="twitter:image" content="om png.png" />
+    <!-- Google Site Verification (replace VALUE with your token from Search Console) -->
+    <!-- <meta name="google-site-verification" content="VALUE" /> -->
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Maharashtra Temples",
+      "url": "/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "/?q={search_term}",
+        "query-input": "required name=search_term"
+      }
+    }
+    </script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-left">
+                    <img src="om png.png" alt="Om symbol logo" class="nav-logo-img" />
+                    <div class="nav-user" id="navUser">
+                        <div class="nav-avatar"><img id="navAvatar" src="https://www.gravatar.com/avatar/?d=mp&s=80" alt="Profile"></div>
+                        <div class="avatar-menu" id="avatarMenu">
+                            <a href="index.html" id="menuHome">Home</a>
+                            <a href="profile.html" id="menuProfile">Profile</a>
+                            <a href="admin.html" id="menuAdmin">Admin</a>
+                            <hr>
+                            <button id="menuLogin">Login</button>
+                            <button id="menuLogout" style="display:none;">Logout</button>
+                        </div>
+                    </div>
+                    <span class="brand-title">Maharashtra Temples</span>
+                </div>
+                <div class="nav-center">
+                    <div class="nav-search">
+                        <i class="fas fa-search"></i>
+                        <input id="navSearchInput" type="text" placeholder="Search temples, services...">
+                    </div>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#temples">Temples</a></li>
+                    <li><a href="#booking">Booking</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <!-- Animated background slideshow -->
+        <!-- Remove slideshow; use a single high-contrast backdrop -->
+        <div class="hero-bg hero-bg-static"></div>
+        <!-- Saffron-maroon overlay for readability -->
+        <div class="hero-overlay"></div>
+        <div class="hero-content glass-panel">
+            <h1>Discover Sacred Temples of Maharashtra</h1>
+            <p>Embark on a spiritual journey through the divine temples and holy places of Maharashtra</p>
+            <p class="hero-mantra"><span class="mantra-glow">✨ Welcome to Our Website – Discover the Divine Temples of Maharashtra ✨</span></p>
+            <a href="#temples" class="cta-button">Explore Temples</a>
+        </div>
+    </section>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="auth-modal">
+        <div class="auth-card">
+            <h3 class="auth-title">Login / Register</h3>
+            <div class="auth-tabs">
+                <button id="tabLogin" class="auth-tab is-active">Login</button>
+                <button id="tabRegister" class="auth-tab">Register</button>
+            </div>
+            <form id="loginForm" class="auth-form">
+                <label for="loginEmail" class="form-label">Email</label>
+                <input type="email" id="loginEmail" class="form-control" placeholder="Enter your email" required>
+                <label for="loginPassword" class="form-label">Password</label>
+                <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                <button type="submit" class="auth-submit">Login</button>
+            </form>
+            <form id="registerForm" class="auth-form" style="display:none;">
+                <label for="regName" class="form-label">Full Name</label>
+                <input type="text" id="regName" class="form-control" placeholder="Enter your full name" required>
+                <label for="regEmail" class="form-label">Email</label>
+                <input type="email" id="regEmail" class="form-control" placeholder="Enter your email" required>
+                <label for="regPassword" class="form-label">Password</label>
+                <input type="password" id="regPassword" class="form-control" placeholder="Choose a password" required>
+                <label for="regPhone" class="form-label">Phone (optional)</label>
+                <input type="tel" id="regPhone" class="form-control" placeholder="Enter your phone number" inputmode="tel">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regAge" class="form-label">Age (optional)</label>
+                        <input type="number" id="regAge" class="form-control" placeholder="Age" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="regGender" class="form-label">Gender (optional)</label>
+                        <select id="regGender" class="form-control">
+                            <option value="">Select gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="auth-submit">Create account</button>
+            </form>
+            <button id="closeAuth" class="auth-close-btn">Close</button>
+        </div>
+    </div>
+
+    <!-- Temples Section -->
+    <section id="temples" class="temples-section">
+        <div class="container">
+            <h2 class="section-title">Sacred Temples & Holy Places</h2>
+            <p class="section-subtitle">Choose a temple to learn more and book your spiritual experience</p>
+            <!-- Filters: text and district/city -->
+            <div class="container" style="max-width: 1200px; margin: 0 auto;">
+                <div style="display:flex; gap:12px; align-items:center; justify-content:center; flex-wrap:wrap; margin-bottom: 1rem;">
+                    <input id="templeSearch" type="text" placeholder="Search by temple, city or district" style="flex:1; min-width:240px; max-width:480px; padding:.6rem .8rem; border-radius:10px; border:1px solid #eaeaea;">
+                    <select id="districtSelect" style="padding:.6rem .8rem; border-radius:10px; border:1px solid #eaeaea;">
+                        <option value="">All Districts</option>
+                        <option value="pune">Pune</option>
+                        <option value="kolhapur">Kolhapur</option>
+                        <option value="raigad">Raigad</option>
+                        <option value="ratnagiri">Ratnagiri</option>
+                        <option value="hingoli">Hingoli</option>
+                        <option value="beed">Beed</option>
+                        <option value="aurangabad">Aurangabad</option>
+                        <option value="nashik">Nashik</option>
+                        <option value="mumbai">Mumbai</option>
+                        <option value="ahmednagar">Ahmednagar</option>
+                        <option value="sindhudurg">Sindhudurg</option>
+                        <option value="nagpur">Nagpur</option>
+                        <option value="sangli">Sangli</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="temples-grid">
+                <!-- Temple Card 1 -->
+                <div class="temple-card" data-aos="fade-up" data-aos-duration="700" onclick="openTempleDetail('shirdi-sai')">
+                    <div class="temple-image">
+                        <img src="./sai baba.jpeg" alt="Shirdi Sai Baba Temple">
+                        <div class="temple-overlay">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="temple-content">
+                        <h3>Shirdi Sai Baba Temple</h3>
+                        <p class="temple-location"><i class="fas fa-map-marker-alt"></i> Shirdi, Ahmednagar</p>
+                        <p class="temple-history">The most revered shrine of Sai Baba, attracting millions of devotees worldwide for spiritual blessings and divine darshan.</p>
+                        <div class="temple-features">
+                            <span class="feature">Aarti</span>
+                            <span class="feature">Darshan</span>
+                            <span class="feature">Prasad</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Temple Card 2 -->
+                <div class="temple-card" data-aos="fade-up" data-aos-delay="100" data-aos-duration="700" onclick="openTempleDetail('tuljapur-bhavani')">
+                    <div class="temple-image">
+                        <img src="tuljapur bhavani.jpeg" alt="Tuljapur Bhavani Temple">
+                        <div class="temple-overlay">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="temple-content">
+                        <h3>Tuljapur Bhavani Temple</h3>
+                        <p class="temple-location"><i class="fas fa-map-marker-alt"></i> Tuljapur, Osmanabad</p>
+                        <p class="temple-history">One of the 51 Shakti Peethas, dedicated to Goddess Bhavani, the family deity of Chhatrapati Shivaji Maharaj.</p>
+                        <div class="temple-features">
+                            <span class="feature">Puja</span>
+                            <span class="feature">Abhishek</span>
+                            <span class="feature">Darshan</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Temple Card 3 -->
+                <div class="temple-card" data-aos="fade-up" data-aos-delay="150" data-aos-duration="700" onclick="openTempleDetail('pandharpur-vitthal')">
+                    <div class="temple-image">
+                        <img src="vitthal.jpg" alt="Pandharpur Vitthal Temple">
+                        <div class="temple-overlay">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="temple-content">
+                        <h3>Pandharpur Vitthal Temple</h3>
+                        <p class="temple-location"><i class="fas fa-map-marker-alt"></i> Pandharpur, Solapur</p>
+                        <p class="temple-history">The sacred abode of Lord Vitthal and Rukmini, center of the Warkari tradition and annual pilgrimage.</p>
+                        <div class="temple-features">
+                            <span class="feature">Aarti</span>
+                            <span class="feature">Darshan</span>
+                            <span class="feature">Palkhi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Temple Card 4 -->
+                <div class="temple-card" data-aos="fade-up" data-aos-delay="200" data-aos-duration="700" onclick="openTempleDetail('trimbakeshwar')">
+                    <div class="temple-image">
+                        <img src="trambak.jpeg" alt="Trimbakeshwar Temple">
+                        <div class="temple-overlay">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="temple-content">
+                        <h3>Trimbakeshwar Temple</h3>
+                        <p class="temple-location"><i class="fas fa-map-marker-alt"></i> Trimbak, Nashik</p>
+                        <p class="temple-history">One of the 12 Jyotirlingas, located at the source of Godavari River, known for its ancient architecture.</p>
+                        <div class="temple-features">
+                            <span class="feature">Abhishek</span>
+                            <span class="feature">Darshan</span>
+                            <span class="feature">Rudra</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Temple Card 5 -->
+                <div class="temple-card" data-city="mumbai" data-district="mumbai" data-aos="fade-up" data-aos-delay="250" data-aos-duration="700" onclick="openTempleDetail('siddhivinayak')">
+                    <div class="temple-image">
+                        <img src="shidhivinayak.jpg" alt="Siddhivinayak Temple">
+                        <div class="temple-overlay">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="temple-content">
+                        <h3>Siddhivinayak Temple</h3>
+                        <p class="temple-location"><i class="fas fa-map-marker-alt"></i> Mumbai, Maharashtra</p>
+                        <p class="temple-history">The most famous Ganesh temple in Mumbai, known for fulfilling wishes and granting success to devotees.</p>
+                        <div class="temple-features">
+                            <span class="feature">Aarti</span>
+                            <span class="feature">Darshan</span>
+                            <span class="feature">Modak</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Temple Card 6 -->
+                <div class="temple-card" data-city="mahabaleshwar" data-district="satara" data-aos="fade-up" data-aos-delay="300" data-aos-duration="700" onclick="openTempleDetail('mahabaleshwar')">
+                    <div class="temple-image">
+                        <img src="mahabaleshwar.jpeg" alt="Mahabaleshwar Temple">
+                        <div class="temple-overlay">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="temple-content">
+                        <h3>Mahabaleshwar Temple</h3>
+                        <p class="temple-location"><i class="fas fa-map-marker-alt"></i> Mahabaleshwar, Satara</p>
+                        <p class="temple-history">Ancient Shiva temple with the source of Krishna River, surrounded by beautiful hills and nature.</p>
+                        <div class="temple-features">
+                            <span class="feature">Abhishek</span>
+                            <span class="feature">Darshan</span>
+                            <span class="feature">Rudra</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Temple Card 7 -->
+                <div class="temple-card" data-city="mahur" data-district="nanded" data-aos="fade-up" data-aos-delay="350" data-aos-duration="700" onclick="openTempleDetail('renuka-mahur')">
+                    <div class="temple-image">
+                        <img src="renuka mata ,mahur.jpeg" alt="Renuka Mata Mandir, Mahur">
+                        <div class="temple-overlay">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="temple-content">
+                        <h3>Renuka Mata Mandir, Mahur</h3>
+                        <p class="temple-location"><i class="fas fa-map-marker-alt"></i> Mahur, Nanded</p>
+                        <p class="temple-history">Shakti Peetha dedicated to Goddess Renuka, located atop a scenic hill with strong spiritual significance.</p>
+                        <div class="temple-features">
+                            <span class="feature">Aarti</span>
+                            <span class="feature">Abhishek</span>
+                            <span class="feature">Darshan</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Temple Card 8 -->
+                <div class="temple-card" data-city="vani" data-district="nashik" data-aos="fade-up" data-aos-delay="400" data-aos-duration="700" onclick="openTempleDetail('saptashrungi-vani')">
+                    <div class="temple-image">
+                        <img src="SAPTSHRUNGI MATAJI NEW LOOK.jpeg" alt="Vani Saptashrungi Mata Mandir">
+                        <div class="temple-overlay">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="temple-content">
+                        <h3>Vani Saptashrungi Mata Mandir</h3>
+                        <p class="temple-location"><i class="fas fa-map-marker-alt"></i> Vani, Nashik</p>
+                        <p class="temple-history">Prominent Shakti Peetha in the Saptashrungi hills; revered abode of the Goddess with 18 hands.</p>
+                        <div class="temple-features">
+                            <span class="feature">Aarti</span>
+                            <span class="feature">Abhishek</span>
+                            <span class="feature">Darshan</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Temple Card 9 -->
+                <div class="temple-card" data-aos="fade-up" data-aos-delay="450" data-aos-duration="700" onclick="openTempleDetail('bhimashankar')">
+                    <div class="temple-image">
+                        <img src="bhimshankar_jyotirlinga.jpeg" alt="Bhimashankar Temple">
+                        <div class="temple-overlay">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="temple-content">
+                        <h3>Bhimashankar Temple</h3>
+                        <p class="temple-location"><i class="fas fa-map-marker-alt"></i> Khed, Pune</p>
+                        <p class="temple-history">One of the 12 Jyotirlingas in the Sahyadris, famed for serene forests and Nagara-style temple architecture.</p>
+                        <div class="temple-features">
+                            <span class="feature">Aarti</span>
+                            <span class="feature">Abhishek</span>
+                            <span class="feature">Darshan</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Temple Card 10 -->
+                <div class="temple-card" data-city="pune" data-district="pune" data-aos="fade-up" data-aos-delay="500" data-aos-duration="700" onclick="openTempleDetail('dagdusheth-halwai')">
+                    <div class="temple-image">
+                        <img src="dagduset.jpg" alt="Dagdusheth Halwai Ganpati Temple">
+                        <div class="temple-overlay">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="temple-content">
+                        <h3>Dagdusheth Halwai Ganpati Temple</h3>
+                        <p class="temple-location"><i class="fas fa-map-marker-alt"></i> Pune, Maharashtra</p>
+                        <p class="temple-history">Iconic Pune Ganpati temple known for grandeur and charity; a must-visit spiritual center.</p>
+                        <div class="temple-features">
+                            <span class="feature">Aarti</span>
+                            <span class="feature">Darshan</span>
+                            <span class="feature">Prasad</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Temple Card 11 -->
+                <div class="temple-card" data-city="verul" data-district="aurangabad" data-aos="fade-up" data-aos-delay="550" data-aos-duration="700" onclick="openTempleDetail('grishneshwar')">
+                    <div class="temple-image">
+                        <img src="ghrushneswar.jpg" alt="Grishneshwar Temple">
+                        <div class="temple-overlay">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="temple-content">
+                        <h3>Grishneshwar Temple</h3>
+                        <p class="temple-location"><i class="fas fa-map-marker-alt"></i> Verul, Aurangabad</p>
+                        <p class="temple-history">Sacred Jyotirlinga near Ellora Caves; renowned for red sandstone architecture and devotion.</p>
+                        <div class="temple-features">
+                            <span class="feature">Abhishek</span>
+                            <span class="feature">Darshan</span>
+                            <span class="feature">Aarti</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- New temples 12 -->
+                <div class="temple-card" data-city="siddhatek" data-district="pune" data-aos="fade-up" onclick="openTempleDetail('siddhatek-siddhivinayak')">
+                    <div class="temple-image">
+                        <img src="siddhatek siddhivinayak.png" alt="Siddhatek Siddhivinayak">
+                        <div class="temple-overlay"><i class="fas fa-eye"></i></div>
+                    </div>
+                    <div class="temple-content">
+                        <h3>Siddhatek Siddhivinayak</h3>
+                        <p class="temple-location"><i class="fas fa-map-marker-alt"></i> Siddhatek, Daund (Pune)</p>
+                        <p class="temple-history">Ashtavinayak temple on the Bhima River; auspicious right-trunked idol.</p>
+                        <div class="temple-features"><span class="feature">Aarti</span><span class="feature">Abhishek</span><span class="feature">Puja</span></div>
+                    </div>
+                </div>
+                <!-- Temple Card 13 -->
+                <div class="temple-card" data-city="kolhapur" data-district="kolhapur" data-aos="fade-up" data-aos-delay="100" onclick="openTempleDetail('kolhapur-mahalaxmi')">
+                    <div class="temple-image">
+                        <img src="mahalaxmi.png" alt="Mahalaxmi Kolhapur" onerror="this.src='/img-proxy?url=https://upload.wikimedia.org/wikipedia/commons/6/69/Mahalaxmi_Temple_Kolhapur.jpg'">
+                        <div class="temple-overlay"><i class="fas fa-eye"></i></div>
+                    </div>
+                    <div class="temple-content">
+                        <h3>Mahalaxmi (Ambabai)</h3>
+                        <p class="temple-location"><i class="fas fa-map-marker-alt"></i> Kolhapur</p>
+                        <p class="temple-history">Shakti Peetha with rich heritage and daily rituals.</p>
+                        <div class="temple-features"><span class="feature">Aarti</span><span class="feature">Abhishek</span><span class="feature">Special Puja</span></div>
+                    </div>
+                </div>
+                <!-- Temple Card 14 -->
+                <div class="temple-card" data-city="jejuri" data-district="pune" data-aos="fade-up" data-aos-delay="150" onclick="openTempleDetail('jejuri-khandoba')">
+                    <div class="temple-image">
+            <img src="khandoba.png" alt="Jejuri Khandoba" onerror="this.src='/img-proxy?url=https://upload.wikimedia.org/wikipedia/commons/8/8b/Jejuri_Khandoba_Temple.jpg'">
+                        <div class="temple-overlay"><i class="fas fa-eye"></i></div>
+                    </div>
+                    <div class="temple-content">
+                        <h3>Jejuri Khandoba</h3>
+                        <p class="temple-location"><i class="fas fa-map-marker-alt"></i> Jejuri, Pune</p>
+                        <p class="temple-history">Famed for bhandara (turmeric) and fort-like structure.</p>
+                        <div class="temple-features"><span class="feature">Aarti</span><span class="feature">Abhishek</span><span class="feature">Puja</span></div>
+                    </div>
+                </div>
+                <!-- Temple Card 15 -->
+                <div class="temple-card" data-city="ganpatipule" data-district="ratnagiri" data-aos="fade-up" data-aos-delay="200" onclick="openTempleDetail('ganpatipule')">
+                    <div class="temple-image">
+            <img src="ganpatipule.png" alt="Ganpatipule" onerror="this.src='/img-proxy?url=https://upload.wikimedia.org/wikipedia/commons/e/ef/Ganpatipule_Temple.jpg'">
+                        <div class="temple-overlay"><i class="fas fa-eye"></i></div>
+                    </div>
+                    <div class="temple-content">
+                        <h3>Ganpatipule</h3>
+                        <p class="temple-location"><i class="fas fa-map-marker-alt"></i> Ratnagiri</p>
+                        <p class="temple-history">Coastal swayambhu Ganesh facing the sea.</p>
+                        <div class="temple-features"><span class="feature">Aarti</span><span class="feature">Abhishek</span><span class="feature">Puja</span></div>
+                    </div>
+                </div>
+                <!-- Temple Card 16 -->
+                <div class="temple-card" data-city="aundha" data-district="hingoli" data-aos="fade-up" data-aos-delay="250" onclick="openTempleDetail('aundha-nagnath')">
+                    <div class="temple-image">
+            <img src="aundha nagnath.png" alt="Aundha Nagnath" onerror="this.src='/img-proxy?url=https://upload.wikimedia.org/wikipedia/commons/0/0c/Aundha_Nagnath_temple.jpg'">
+                        <div class="temple-overlay"><i class="fas fa-eye"></i></div>
+                    </div>
+                    <div class="temple-content">
+                        <h3>Aundha Nagnath</h3>
+                        <p class="temple-location"><i class="fas fa-map-marker-alt"></i> Hingoli</p>
+                        <p class="temple-history">Ancient Jyotirlinga noted for architecture.</p>
+                        <div class="temple-features"><span class="feature">Aarti</span><span class="feature">Abhishek</span><span class="feature">Special Puja</span></div>
+                    </div>
+                </div>
+                <!-- Temple Card 17 -->
+                <div class="temple-card" data-city="parli" data-district="beed" data-aos="fade-up" data-aos-delay="300" onclick="openTempleDetail('parli-vaijnath')">
+                    <div class="temple-image">
+            <img src="parli jyotirling.png" alt="Parli Vaijnath Jyotirlinga" onerror="this.src='/img-proxy?url=https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Parli_Vaijnath_Temple.jpg/640px-Parli_Vaijnath_Temple.jpg'">
+                        <div class="temple-overlay"><i class="fas fa-eye"></i></div>
+                    </div>
+                    <div class="temple-content">
+                        <h3>Parli Vaijnath</h3>
+                        <p class="temple-location"><i class="fas fa-map-marker-alt"></i> Beed</p>
+                        <p class="temple-history">Sacred Jyotirlinga believed to heal ailments.</p>
+                        <div class="temple-features"><span class="feature">Aarti</span><span class="feature">Abhishek</span><span class="feature">Special Puja</span></div>
+                    </div>
+                </div>
+                <!-- Missing Major Temples -->
+                <div class="temple-card" data-city="shani-shingnapur" data-district="ahmednagar" data-aos="fade-up" data-aos-delay="350" onclick="openTempleDetail('shani-shingnapur')">
+                    <div class="temple-image">
+            <img src="shani .png" alt="Shani Shingnapur" onerror="this.src='/img-proxy?url=https://upload.wikimedia.org/wikipedia/commons/8/88/Shani_Shingnapur.jpg'">
+                        <div class="temple-overlay"><i class="fas fa-eye"></i></div>
+                    </div>
+                    <div class="temple-content">
+                        <h3>Shani Shingnapur</h3>
+                        <p class="temple-location"><i class="fas fa-map-marker-alt"></i> Ahmednagar</p>
+                        <p class="temple-history">Famous Shani temple with houses without doors, symbolizing divine protection.</p>
+                        <div class="temple-features"><span class="feature">Aarti</span><span class="feature">Abhishek</span><span class="feature">Shani Puja</span></div>
+                    </div>
+                </div>
+
+                <div class="temple-card" data-city="wadi-ratnagiri" data-district="kolhapur" data-aos="fade-up" data-aos-delay="400" onclick="openTempleDetail('jyotiba-wadi')">
+                    <div class="temple-image">
+            <img src="jotiba.png" alt="Jyotiba Wadi Ratnagiri" onerror="this.src='/img-proxy?url=https://upload.wikimedia.org/wikipedia/commons/1/1a/Jyotiba_Temple.jpg'">
+                        <div class="temple-overlay"><i class="fas fa-eye"></i></div>
+                    </div>
+                    <div class="temple-content">
+                        <h3>Jyotiba Wadi Ratnagiri</h3>
+                        <p class="temple-location"><i class="fas fa-map-marker-alt"></i> Kolhapur</p>
+                        <p class="temple-history">Hilltop temple with grand yatra celebrations and Navnath traditions.</p>
+                        <div class="temple-features"><span class="feature">Aarti</span><span class="feature">Abhishek</span><span class="feature">Special Puja</span></div>
+                    </div>
+                </div>
+                <div class="temple-card" data-city="kunkeshwar" data-district="sindhudurg" data-aos="fade-up" data-aos-delay="450" onclick="openTempleDetail('kunkeshwar-shiva')">
+                    <div class="temple-image">
+            <img src="kunkeshwartemple.png" alt="Kunkeshwar Shiva Temple" onerror="this.src='/img-proxy?url=https://upload.wikimedia.org/wikipedia/commons/9/9c/Kunkeshwar_Temple.jpg'">
+                        <div class="temple-overlay"><i class="fas fa-eye"></i></div>
+                    </div>
+                    <div class="temple-content">
+                        <h3>Kunkeshwar Shiva Temple</h3>
+                        <p class="temple-location"><i class="fas fa-map-marker-alt"></i> Sindhudurg</p>
+                        <p class="temple-history">Beautiful sea-side Shiva temple on Konkan coast with serene views.</p>
+                        <div class="temple-features"><span class="feature">Aarti</span><span class="feature">Abhishek</span><span class="feature">Sea Puja</span></div>
+                    </div>
+                </div>
+                <div class="temple-card" data-city="bhuleshwar" data-district="pune" data-aos="fade-up" data-aos-delay="500" onclick="openTempleDetail('bhuleshwar-shiva')">
+                    <div class="temple-image">
+            <img src="bhuleshwar.png" alt="Bhuleshwar Shiva" onerror="this.src='/img-proxy?url=https://upload.wikimedia.org/wikipedia/commons/2/2b/Bhuleshwar_Temple.jpg'">
+                        <div class="temple-overlay"><i class="fas fa-eye"></i></div>
+                    </div>
+                    <div class="temple-content">
+                        <h3>Bhuleshwar Shiva Temple</h3>
+                        <p class="temple-location"><i class="fas fa-map-marker-alt"></i> Pune</p>
+                        <p class="temple-history">Fortified hill-top temple with unique architecture and intricate carvings.</p>
+                        <div class="temple-features"><span class="feature">Aarti</span><span class="feature">Abhishek</span><span class="feature">Hill Puja</span></div>
+                    </div>
+                </div>
+                <!-- Missing Shakti Peetha -->
+                <div class="temple-card" data-city="mahur" data-district="nanded" data-aos="fade-up" data-aos-delay="550" onclick="openTempleDetail('mahur-renuka')">
+                    <div class="temple-image">
+                        <img src="renuka mata ,mahur.jpeg" alt="Mahur Renuka Mata">
+                        <div class="temple-overlay"><i class="fas fa-eye"></i></div>
+                    </div>
+                    <div class="temple-content">
+                        <h3>Mahur Renuka Mata</h3>
+                        <p class="temple-location"><i class="fas fa-map-marker-alt"></i> Nanded</p>
+                        <p class="temple-history">Sacred Shakti Peetha dedicated to Goddess Renuka, mother of Lord Parashurama.</p>
+                        <div class="temple-features"><span class="feature">Aarti</span><span class="feature">Abhishek</span><span class="feature">Shakti Puja</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <p class="section-subtitle">Get in touch for temple bookings and spiritual guidance</p>
+            
+            <div class="contact-content">
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p>123 Spiritual Avenue<br>Pune, Maharashtra 411001</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+91 98765 43210<br>+91 98765 43211</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@maharashtratemples.com<br>booking@maharashtratemples.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Office Hours</h4>
+                            <p>Monday - Sunday<br>6:00 AM - 10:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inquiry Form -->
+                <div class="inquiry-form">
+                    <h3>Send Inquiry</h3>
+                    <form id="inquiryForm">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="phone" name="phone" placeholder="Your Phone" required>
+                        </div>
+                        <div class="form-group">
+                            <select id="temple" name="temple" required>
+                                <option value="">Select Temple</option>
+                                <option value="shirdi-sai">Shirdi Sai Baba Temple</option>
+                                <option value="tuljapur-bhavani">Tuljapur Bhavani Temple</option>
+                                <option value="pandharpur-vitthal">Pandharpur Vitthal Temple</option>
+                                <option value="trimbakeshwar">Trimbakeshwar Temple</option>
+                                <option value="siddhivinayak">Siddhivinayak Temple</option>
+                                <option value="mahabaleshwar">Mahabaleshwar Temple</option>
+                                <option value="renuka-mahur">Renuka Mata Mandir, Mahur</option>
+                                <option value="saptashrungi-vani">Vani Saptashrungi Mata Mandir</option>
+                                <option value="bhimashankar">Bhimashankar Temple</option>
+                                <option value="dagdusheth-halwai">Dagdusheth Halwai Ganpati Temple</option>
+                                <option value="grishneshwar">Grishneshwar Temple</option>
+                                <option value="siddhatek-siddhivinayak">Siddhatek Siddhivinayak</option>
+                                <option value="kolhapur-mahalaxmi">Mahalaxmi (Ambabai) Kolhapur</option>
+                                <option value="jejuri-khandoba">Jejuri Khandoba</option>
+                                <option value="ganpatipule">Ganpatipule</option>
+                                <option value="aundha-nagnath">Aundha Nagnath</option>
+                                <option value="parli-vaijnath">Parli Vaijnath</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" name="message" placeholder="Your Message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>We are dedicated to preserving and promoting the spiritual heritage of Maharashtra's sacred temples and holy places.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#temples">Temples</a></li>
+                        <li><a href="#booking">Booking</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Popular Temples</h3>
+                    <ul>
+                        <li><a href="#" onclick="openTempleDetail('shirdi-sai')">Shirdi Sai Baba</a></li>
+                        <li><a href="#" onclick="openTempleDetail('siddhivinayak')">Siddhivinayak</a></li>
+                        <li><a href="#" onclick="openTempleDetail('pandharpur-vitthal')">Pandharpur Vitthal</a></li>
+                        <li><a href="#" onclick="openTempleDetail('trimbakeshwar')">Trimbakeshwar</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                    <p><i class="fas fa-envelope"></i> info@maharashtratemples.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Pune, Maharashtra</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Maharashtra Temples. All rights reserved. | Designed with ❤️ for spiritual seekers</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS scroll animations -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function(){
+        if (window.AOS) {
+            AOS.init({ once: true, offset: 100, duration: 700, easing: 'ease-out-cubic' });
+        }
+      });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

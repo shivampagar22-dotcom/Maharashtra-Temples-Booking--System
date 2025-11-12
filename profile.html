@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Profile - Maharashtra Temples</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- SEO Meta -->
+    <meta name="description" content="Manage your profile, view bookings and personalize your spiritual journey across Maharashtra temples." />
+    <link rel="canonical" href="/profile.html" />
+    <!-- Open Graph -->
+    <meta property="og:title" content="My Profile – Maharashtra Temples" />
+    <meta property="og:description" content="Access your bookings and profile information." />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="/profile.html" />
+    <meta property="og:image" content="om png.png" />
+    <style>
+        .profile-container { padding-top: 120px; min-height: 100vh; background: var(--spirit-bg); }
+        .profile-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; }
+        .card { background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.08); padding: 1.5rem; }
+        .avatar { width: 120px; height: 120px; border-radius: 50%; overflow: hidden; margin-bottom: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .muted { color: var(--spirit-muted); }
+        .profile-field { margin-bottom: .75rem; }
+        .profile-field strong { color: var(--spirit-secondary); }
+        .btn { padding: .6rem 1rem; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; }
+        .btn-save { background: var(--spirit-primary); color: #fff; }
+        .btn-save:hover { background: var(--spirit-primary-dark); }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display:block; margin-bottom: .35rem; color: #2c3e50; }
+        .form-group input, .form-group select { width: 100%; padding: .7rem .8rem; border: 2px solid #e9ecef; border-radius: 8px; }
+        .section-title-sm { color: var(--spirit-secondary); margin-bottom: 1rem; }
+        .table { width: 100%; border-collapse: collapse; }
+        .table th, .table td { padding: .75rem; border-bottom: 1px solid #f1f1f1; text-align: left; }
+        .badge { display: inline-block; padding: .25rem .6rem; border-radius: 999px; font-size: .8rem; }
+        .badge-soft { background: #f4f4f4; color: #555; }
+        @media (max-width: 900px){ .profile-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-left">
+                    <img src="om png.png" alt="Om symbol logo" class="nav-logo-img" />
+                    <div class="nav-user" id="navUser">
+                        <div class="nav-avatar"><img id="navAvatar" src="https://www.gravatar.com/avatar/?d=mp&s=80" alt="Profile"></div>
+                        <div class="avatar-menu" id="avatarMenu">
+                            <a href="index.html" id="menuHome">Home</a>
+                            <a href="profile.html" id="menuProfile">Profile</a>
+                            <a href="admin.html" id="menuAdmin">Admin</a>
+                            <hr>
+                            <button id="menuLogin">Login</button>
+                            <button id="menuLogout" style="display:none;">Logout</button>
+                        </div>
+                    </div>
+                    <span class="brand-title">My Profile</span>
+                </div>
+                <div class="nav-center">
+                    <div class="nav-search">
+                        <i class="fas fa-search"></i>
+                        <input id="navSearchInput" type="text" placeholder="Search temples, services...">
+                    </div>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html#temples">Temples</a></li>
+                    <li><a href="index.html#booking">Booking</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section class="profile-container">
+        <div class="container">
+            <div class="profile-grid">
+                <div class="card" id="summaryCard">
+                    <div class="avatar"><img id="avatarImg" src="" alt="Avatar"></div>
+                    <h3 id="displayName">User</h3>
+                    <p class="muted" id="displayEmail"></p>
+                    <div class="profile-field"><strong>Phone:</strong> <span id="displayPhone">-</span></div>
+                    <div class="profile-field"><strong>Gender:</strong> <span id="displayGender">-</span></div>
+                    <div class="profile-field"><strong>Age:</strong> <span id="displayAge">-</span></div>
+                    <div style="margin-top:1rem;">
+                        <a href="index.html" class="btn btn-save" style="text-decoration:none;display:inline-block;"><i class="fas fa-home"></i> Go to Home</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="section-title-sm"><i class="fas fa-user-edit"></i> Edit Profile</h3>
+                    <form id="profileForm">
+                        <div class="two-col">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" name="name">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Mobile Number</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+91 ...">
+                            </div>
+                        </div>
+                        <div class="two-col">
+                            <div class="form-group">
+                                <label for="gender">Gender</label>
+                                <select id="gender" name="gender">
+                                    <option value="">Select</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="age">Age</label>
+                                <input type="number" id="age" name="age" min="1" max="120">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-save">Save Changes</button>
+                    </form>
+                    <div id="saveMsg" class="muted" style="margin-top: .75rem;"></div>
+                    <hr style="margin:1.5rem 0;border:none;border-top:1px solid #eee;">
+                    <h3 class="section-title-sm"><i class="fas fa-calendar-check"></i> Your Bookings</h3>
+                    <div id="bookingsSection" style="overflow:auto;">
+                        <table class="table" id="bookingsTable">
+                            <thead>
+                                <tr>
+                                    <th>Temple</th>
+                                    <th>Service</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>People</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookingsBody">
+                                <tr><td colspan="6" class="muted">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    function gravatarUrl(email){
+        // Use Gravatar default avatar without hashing to avoid heavy client hashing
+        return 'https://www.gravatar.com/avatar/?d=mp&s=240';
+    }
+    function authHeader(){
+        const token = localStorage.getItem('authToken');
+        return token ? { 'Authorization': 'Bearer ' + token } : {};
+    }
+    function formatCurrency(amount){ try{ return '₹' + Number(amount||0).toLocaleString('en-IN'); }catch(e){ return '₹' + amount; } }
+    function formatTimeSlot(slot){
+        const m = { 'morning-6am':'6:00 AM - 8:00 AM','morning-8am':'8:00 AM - 10:00 AM','morning-10am':'10:00 AM - 12:00 PM','evening-4pm':'4:00 PM - 6:00 PM','evening-6pm':'6:00 PM - 8:00 PM','evening-8pm':'8:00 PM - 9:00 PM' };
+        return m[slot] || slot;
+    }
+    async function loadProfile(){
+        const res = await fetch('/api/me', { headers: { ...authHeader() }});
+        if(res.status === 401){ window.location.href = 'index.html'; return; }
+        const data = await res.json();
+        const user = data.user || {};
+        document.getElementById('displayName').textContent = user.name || '-';
+        document.getElementById('displayEmail').textContent = user.email || '-';
+        document.getElementById('avatarImg').src = gravatarUrl(user.email);
+        document.getElementById('name').value = user.name || '';
+        const profile = user.profile || {};
+        document.getElementById('phone').value = profile.phone || '';
+        document.getElementById('gender').value = profile.gender || '';
+        document.getElementById('age').value = profile.age || '';
+        document.getElementById('displayPhone').textContent = profile.phone || '-';
+        document.getElementById('displayGender').textContent = profile.gender || '-';
+        document.getElementById('displayAge').textContent = profile.age || '-';
+    }
+    async function loadMyBookings(){
+        const res = await fetch('/api/me/bookings', { headers: { ...authHeader() }});
+        if(!res.ok){ document.getElementById('bookingsBody').innerHTML = '<tr><td colspan=\"6\" class=\"muted\">Failed to load</td></tr>'; return; }
+        const data = await res.json();
+        const rows = (data.bookings||[]).map(b => `
+            <tr>
+                <td>${b.templeName||'-'}</td>
+                <td>${b.serviceType||'-'}</td>
+                <td>${b.bookingDate||'-'}</td>
+                <td>${formatTimeSlot(b.timeSlot||'-')}</td>
+                <td>${b.peopleCount||'-'}</td>
+                <td>${formatCurrency(b.totalCost)}</td>
+            </tr>
+        `).join('');
+        document.getElementById('bookingsBody').innerHTML = rows || '<tr><td colspan="6" class="muted">No bookings yet</td></tr>';
+    }
+    async function saveProfile(e){
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const gender = document.getElementById('gender').value;
+        const age = document.getElementById('age').value ? Number(document.getElementById('age').value) : null;
+        document.getElementById('saveMsg').textContent = 'Saving...';
+        // If user has no existing name and trying to save empty name, block with message
+        const currentDisplayName = document.getElementById('displayName').textContent.trim();
+        if (!name && (!currentDisplayName || currentDisplayName === '-' || currentDisplayName.toLowerCase() === 'user')) {
+            document.getElementById('saveMsg').textContent = 'Please enter your full name.';
+            return;
+        }
+        try{
+            const res = await fetch('/api/me', {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json', ...authHeader() },
+                body: JSON.stringify({ ...(name ? { name } : {}), profile: { phone, gender, age } })
+            });
+            const data = await res.json();
+            if(!res.ok){
+                document.getElementById('saveMsg').textContent = (data && data.message) || 'Failed to save.';
+                return;
+            }
+            const user = data.user || {};
+            document.getElementById('displayName').textContent = user.name || '-';
+            document.getElementById('displayEmail').textContent = user.email || '-';
+            const profile = user.profile || {};
+            document.getElementById('displayPhone').textContent = profile.phone || '-';
+            document.getElementById('displayGender').textContent = profile.gender || '-';
+            document.getElementById('displayAge').textContent = profile.age || '-';
+            document.getElementById('saveMsg').textContent = 'Saved!';
+            setTimeout(()=>{ document.getElementById('saveMsg').textContent=''; }, 2000);
+        }catch(err){
+            document.getElementById('saveMsg').textContent = 'Network error.';
+        }
+    }
+    const logoutBtn = document.getElementById('logoutBtn');
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', function(e){
+            e.preventDefault();
+            localStorage.removeItem('authToken'); localStorage.removeItem('authUser');
+            window.location.href = 'index.html';
+        });
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+        const token = localStorage.getItem('authToken');
+        if(!token){ window.location.href = 'index.html'; return; }
+        loadProfile();
+        loadMyBookings();
+        document.getElementById('profileForm').addEventListener('submit', saveProfile);
+        if (location.hash && location.hash.toLowerCase().includes('bookings')) {
+            const s = document.getElementById('bookingsSection');
+            if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+    </script>
+</body>
+</html>
+
+

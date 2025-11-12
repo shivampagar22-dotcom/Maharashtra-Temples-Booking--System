@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Maharashtra Temples</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- SEO Meta -->
+    <meta name="description" content="Admin dashboard to review bookings, inquiries and manage the Maharashtra Temples website." />
+    <link rel="canonical" href="/admin.html" />
+    <!-- Open Graph -->
+    <meta property="og:title" content="Admin – Maharashtra Temples" />
+    <meta property="og:description" content="Review bookings, inquiries and manage content." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="/admin.html" />
+    <meta property="og:image" content="om png.png" />
+    <style>
+        .admin-container {
+            padding-top: 120px;
+            min-height: 100vh;
+            background: var(--spirit-bg);
+        }
+        .admin-header {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .admin-header h1 {
+            color: var(--spirit-secondary);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .user-info span {
+            color: var(--spirit-muted);
+        }
+        .user-info strong {
+            color: var(--spirit-secondary);
+        }
+        .admin-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-primary {
+            background: var(--spirit-primary);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: var(--spirit-primary-dark);
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: var(--spirit-secondary);
+            color: white;
+        }
+        .btn-secondary:hover {
+            background: #5a0f0f;
+            transform: translateY(-2px);
+        }
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+        .section-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,.08);
+            margin-bottom: 2rem;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .section-header h2 {
+            color: var(--spirit-secondary);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .search-box {
+            padding: 0.6rem 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            width: 250px;
+            transition: all 0.3s ease;
+        }
+        .search-box:focus {
+            outline: none;
+            border-color: var(--spirit-accent);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, var(--spirit-primary), var(--spirit-secondary));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .stat-card h3 {
+            margin: 0 0 0.5rem 0;
+            font-size: 2rem;
+        }
+        .stat-card p {
+            margin: 0;
+            opacity: 0.9;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            overflow-x: auto;
+            display: block;
+        }
+        .data-table thead {
+            background: var(--spirit-bg);
+        }
+        .data-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--spirit-secondary);
+            border-bottom: 2px solid var(--spirit-accent);
+            white-space: nowrap;
+        }
+        .data-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #f4f4f4;
+            color: var(--spirit-text);
+        }
+        .data-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: var(--spirit-muted);
+        }
+        .loading i {
+            font-size: 2rem;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--spirit-muted);
+        }
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .badge-info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        .table-container {
+            overflow-x: auto;
+            max-width: 100%;
+        }
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid #e74c3c;
+        }
+        @media (max-width: 768px) {
+            .admin-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .search-box {
+                width: 100%;
+            }
+            .data-table {
+                font-size: 0.85rem;
+            }
+            .data-table th,
+            .data-table td {
+                padding: 0.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-left">
+                    <img src="om png.png" alt="Om symbol logo" class="nav-logo-img" />
+                    <div class="nav-user" id="navUser">
+                        <div class="nav-avatar"><img id="navAvatar" src="https://www.gravatar.com/avatar/?d=mp&s=80" alt="Profile"></div>
+                        <div class="avatar-menu" id="avatarMenu">
+                            <a href="index.html" id="menuHome">Home</a>
+                            <a href="profile.html" id="menuProfile">Profile</a>
+                            <a href="admin.html" id="menuAdmin">Admin</a>
+                            <hr>
+                            <button id="menuLogin">Login</button>
+                            <button id="menuLogout" style="display:none;">Logout</button>
+                        </div>
+                    </div>
+                    <span class="brand-title">Admin Dashboard</span>
+                </div>
+                <div class="nav-center">
+                    <div class="nav-search">
+                        <i class="fas fa-search"></i>
+                        <input id="navSearchInput" type="text" placeholder="Search bookings, inquiries...">
+                    </div>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html#temples">Temples</a></li>
+                    <li><a href="index.html#booking">Booking</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section class="admin-container">
+        <div class="container">
+            <!-- Admin Header -->
+            <div class="admin-header">
+                <h1><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h1>
+                <div class="user-info">
+                    <span>Logged in as: <strong id="userName">-</strong></span>
+                    <div class="admin-actions">
+                        <button class="btn btn-primary" onclick="refreshData()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                        <button class="btn btn-danger" id="logoutBtn2">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="totalBookings">0</h3>
+                    <p><i class="fas fa-calendar-check"></i> Total Bookings</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="totalInquiries">0</h3>
+                    <p><i class="fas fa-envelope"></i> Total Inquiries</p>
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" style="display:none;" class="error-message"></div>
+
+            <!-- Bookings Section -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar-check"></i> Bookings</h2>
+                    <input type="text" class="search-box" id="bookingSearch" placeholder="Search bookings..." onkeyup="filterBookings()">
+                </div>
+                <div id="bookingsLoading" class="loading" style="display:none;">
+                    <i class="fas fa-spinner"></i>
+                    <p>Loading bookings...</p>
+                </div>
+                <div id="bookingsContent"></div>
+            </div>
+
+            <!-- Inquiries Section -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h2><i class="fas fa-envelope"></i> Inquiries</h2>
+                    <input type="text" class="search-box" id="inquirySearch" placeholder="Search inquiries..." onkeyup="filterInquiries()">
+                </div>
+                <div id="inquiriesLoading" class="loading" style="display:none;">
+                    <i class="fas fa-spinner"></i>
+                    <p>Loading inquiries...</p>
+                </div>
+                <div id="inquiriesContent"></div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Configurable API base for GitHub Pages / external hosting
+        const API_BASE = (() => {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const q = params.get('api');
+                if (q) {
+                    localStorage.setItem('API_BASE', q);
+                    return q;
+                }
+                if (typeof window !== 'undefined' && window.API_BASE) return window.API_BASE;
+                const stored = localStorage.getItem('API_BASE');
+                if (stored) return stored;
+                if (location.hostname.endsWith('github.io')) return 'http://localhost:3001';
+                return '';
+            } catch {
+                return '';
+            }
+        })();
+        let allBookings = [];
+        let allInquiries = [];
+
+        // Check authentication on page load
+        async function checkAuth() {
+            const token = localStorage.getItem('authToken');
+            if (!token) {
+                alert('Please login to access admin dashboard.');
+                window.location.href = 'index.html';
+                return false;
+            }
+
+            try {
+                const res = await fetch((API_BASE || '') + '/api/auth/me', {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                
+                if (res.status === 401) {
+                    localStorage.removeItem('authToken');
+                    localStorage.removeItem('authUser');
+                    alert('Session expired. Please login again.');
+                    window.location.href = 'index.html';
+                    return false;
+                }
+
+                const data = await res.json();
+                if (data.user) {
+                    document.getElementById('userName').textContent = data.user.name || data.user.email;
+                    return true;
+                }
+            } catch (e) {
+                console.error('Auth check failed:', e);
+                return false;
+            }
+        }
+
+        // Fetch admin data
+        async function fetchAdmin(path) {
+            const token = localStorage.getItem('authToken');
+            try {
+                const res = await fetch((API_BASE || '') + path, {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                
+                if (res.status === 401 || res.status === 403) {
+                    document.getElementById('errorMessage').style.display = 'block';
+                    document.getElementById('errorMessage').textContent = 'Access denied. Please ensure you are logged in as an admin user.';
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 3000);
+                    return null;
+                }
+                
+                if (!res.ok) {
+                    throw new Error('Failed to fetch data');
+                }
+                
+                return await res.json();
+            } catch (e) {
+                console.error('Fetch error:', e);
+                document.getElementById('errorMessage').style.display = 'block';
+                document.getElementById('errorMessage').textContent = 'Error loading data: ' + e.message;
+                return null;
+            }
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            if (!dateString) return '-';
+            try {
+                const date = new Date(dateString);
+                return date.toLocaleString('en-IN', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            } catch (e) {
+                return dateString;
+            }
+        }
+
+        // Format currency
+        function formatCurrency(amount) {
+            if (!amount) return '₹0';
+            return '₹' + parseInt(amount).toLocaleString('en-IN');
+        }
+
+        // Render bookings table
+        function renderBookings(bookings) {
+            const container = document.getElementById('bookingsContent');
+            if (!bookings || bookings.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-calendar-times"></i>
+                        <p>No bookings found</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const table = `
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>User ID</th>
+                                <th>Temple Name</th>
+                                <th>Service Type</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>People</th>
+                                <th>Total Cost</th>
+                                <th>Travel</th>
+                                <th>Created At</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${bookings.map(booking => `
+                                <tr>
+                                    <td>${booking.id || '-'}</td>
+                                    <td>${booking.userId || '-'}</td>
+                                    <td>${booking.templeName || '-'}</td>
+                                    <td>${booking.serviceType || '-'}</td>
+                                    <td>${booking.bookingDate || '-'}</td>
+                                    <td>${booking.timeSlot || '-'}</td>
+                                    <td>${booking.peopleCount || '-'}</td>
+                                    <td><strong>${formatCurrency(booking.totalCost)}</strong></td>
+                                    <td><span class="badge ${booking.travel === 'assisted' ? 'badge-info' : 'badge-success'}">${booking.travel || 'self'}</span></td>
+                                    <td>${formatDate(booking.createdAt)}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            container.innerHTML = table;
+        }
+
+        // Render inquiries table
+        function renderInquiries(inquiries) {
+            const container = document.getElementById('inquiriesContent');
+            if (!inquiries || inquiries.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p>No inquiries found</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const table = `
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Temple</th>
+                                <th>Message</th>
+                                <th>Created At</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${inquiries.map(inquiry => `
+                                <tr>
+                                    <td>${inquiry.id || '-'}</td>
+                                    <td><strong>${inquiry.name || '-'}</strong></td>
+                                    <td>${inquiry.email || '-'}</td>
+                                    <td>${inquiry.phone || '-'}</td>
+                                    <td>${inquiry.temple || '-'}</td>
+                                    <td style="max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${inquiry.message || ''}">${inquiry.message || '-'}</td>
+                                    <td>${formatDate(inquiry.createdAt)}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            container.innerHTML = table;
+        }
+
+        // Filter bookings
+        function filterBookings() {
+            const search = document.getElementById('bookingSearch').value.toLowerCase();
+            const filtered = allBookings.filter(booking => {
+                return Object.values(booking).some(val => 
+                    String(val).toLowerCase().includes(search)
+                );
+            });
+            renderBookings(filtered);
+        }
+
+        // Filter inquiries
+        function filterInquiries() {
+            const search = document.getElementById('inquirySearch').value.toLowerCase();
+            const filtered = allInquiries.filter(inquiry => {
+                return Object.values(inquiry).some(val => 
+                    String(val).toLowerCase().includes(search)
+                );
+            });
+            renderInquiries(filtered);
+        }
+
+        // Refresh data
+        async function refreshData() {
+            document.getElementById('bookingsLoading').style.display = 'block';
+            document.getElementById('inquiriesLoading').style.display = 'block';
+            document.getElementById('errorMessage').style.display = 'none';
+
+            const bookingsData = await fetchAdmin('/api/admin/bookings');
+            const inquiriesData = await fetchAdmin('/api/admin/inquiries');
+
+            document.getElementById('bookingsLoading').style.display = 'none';
+            document.getElementById('inquiriesLoading').style.display = 'none';
+
+            if (bookingsData && bookingsData.bookings) {
+                allBookings = bookingsData.bookings;
+                renderBookings(allBookings);
+                document.getElementById('totalBookings').textContent = allBookings.length;
+            }
+
+            if (inquiriesData && inquiriesData.inquiries) {
+                allInquiries = inquiriesData.inquiries;
+                renderInquiries(allInquiries);
+                document.getElementById('totalInquiries').textContent = allInquiries.length;
+            }
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('authToken');
+                localStorage.removeItem('authUser');
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Initialize
+        (async function() {
+            const isAuthenticated = await checkAuth();
+            if (isAuthenticated) {
+                await refreshData();
+            }
+        })();
+
+        // Event listeners
+        document.getElementById('logoutBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            logout();
+        });
+
+        document.getElementById('logoutBtn2').addEventListener('click', function(e) {
+            e.preventDefault();
+            logout();
+        });
+    </script>
+</body>
+</html>
+
+

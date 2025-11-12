@@ -1,0 +1,17 @@
+# Node/JS
+node_modules/
+npm-debug.log*
+*.log
+
+# Local environment
+.env
+
+# App data (created on server start)
+data/
+
+# SQLite DB
+data/app.db
+
+# OS junk
+.DS_Store
+Thumbs.db
